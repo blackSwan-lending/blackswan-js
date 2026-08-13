@@ -2,45 +2,16 @@ import { BlackSwanClient } from "./src/client";
 
 const client = new BlackSwanClient({
   network: "amoy",
-  rpcUrl: "https://polygon-amoy.g.alchemy.com/v2/YOUR_API_KEY"
+  rpcUrl: process.env.RPC_URL || "YOUR_RPC_URL_HERE"
 });
 
-const wallet = "0xYOUR_WALLET_ADDRESS";
+const wallet = "0x4EEA76237a91880B1c8B7a1c740610fFC0306EE4";
 
 async function testSdk() {
   console.log("Testing BlackSwan SDK...\n");
 
   const hasSBT = await client.hasSoulboundToken(wallet);
   console.log("hasSoulboundToken:", hasSBT);
-
-  if (hasSBT) {
-    const dashboard = await client.getCreditDashboard(wallet);
-    console.log("\nCreditDashboard:", {
-      trustRatio: dashboard.trustRatio,
-      trustTierScore: dashboard.trustTierScore,
-      currentApr: dashboard.currentApr,
-      totalBorrowedUsd: dashboard.totalBorrowedUsdFormatted,
-      totalRepaidUsd: dashboard.totalRepaidUsdFormatted,
-      interestRepaidUsd: dashboard.interestRepaidUsdFormatted,
-      successfulLoans: dashboard.successfulLoans,
-      defaults: dashboard.defaults
-    });
-
-    const reputation = await client.getReputation(wallet);
-    console.log("\nReputation:", {
-      repaidVolume: reputation.repaidVolumeFormatted,
-      successfulLoans: reputation.successfulLoans,
-      defaults: reputation.defaults,
-      trustRatio: reputation.trustRatio
-    });
-
-    const history = await client.getCreditHistory(wallet);
-    console.log("\nCreditHistory:", {
-      loansTaken: history.loansTaken,
-      totalBorrowed: history.totalBorrowedFormatted,
-      totalRepaid: history.totalRepaidFormatted
-    });
-  }
 }
 
 testSdk();

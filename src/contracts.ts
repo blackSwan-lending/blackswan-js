@@ -10,9 +10,15 @@ export const SEPOLIA_CONTRACTS = {
   BLACKSWANSBT: "0xc7432A7973a2c58feBA0B194bbbbf22947946BBc"
 } as const;
 
+export const COSTON_CONTRACTS = {
+  P2PLENDING: "0x4ef3Fd57bB7125FfB0Ae3C3C8d47ace12A9B216d",
+  BLACKSWANSBT: "0x3DABf82D5f5698688b2F02Aea13F0a5fC3E19A29"
+} as const;
+
 export const CONTRACT_ADDRESSES: Record<Network, { P2PLENDING: string; BLACKSWANSBT: string }> = {
   amoy: AMOY_CONTRACTS,
   sepolia: SEPOLIA_CONTRACTS,
+  coston: COSTON_CONTRACTS,
   polygon: { P2PLENDING: "", BLACKSWANSBT: "" },
   mainnet: { P2PLENDING: "", BLACKSWANSBT: "" }
 };

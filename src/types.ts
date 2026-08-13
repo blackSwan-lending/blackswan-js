@@ -1,4 +1,4 @@
-export type Network = "amoy" | "sepolia" | "polygon" | "mainnet";
+export type Network = "amoy" | "sepolia" | "polygon" | "mainnet"|"coston";
 
 export interface BlackSwanConfig {
   network: Network;
